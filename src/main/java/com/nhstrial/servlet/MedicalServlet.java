@@ -36,8 +36,7 @@ public class MedicalServlet extends HttpServlet {
 
   @Override
   public void init() {
-    DataSource ds =
-        (DataSource) getServletContext().getAttribute(DatabaseConfig.CTX_DATA_SOURCE);
+    DataSource ds = (DataSource) getServletContext().getAttribute(DatabaseConfig.CTX_DATA_SOURCE);
     trialService = new TrialService(ds);
   }
 

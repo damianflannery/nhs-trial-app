@@ -2,13 +2,12 @@ package com.nhstrial.integration;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Statement;
 import org.flywaydb.core.Flyway;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-/** Shared helper that creates a HikariCP pool and applies Flyway migrations for integration tests. */
+/**
+ * Shared helper that creates a HikariCP pool and applies Flyway migrations for integration tests.
+ */
 class TestDatabaseHelper {
 
   private final HikariDataSource dataSource;

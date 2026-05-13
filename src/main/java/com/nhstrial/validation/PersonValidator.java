@@ -1,8 +1,8 @@
 package com.nhstrial.validation;
 
 import com.nhstrial.model.Person;
-import java.time.LocalDate;
 import java.time.DateTimeException;
+import java.time.LocalDate;
 import java.util.Map;
 import java.util.regex.Pattern;
 
@@ -13,14 +13,12 @@ import java.util.regex.Pattern;
  */
 public class PersonValidator {
 
-  private static final Pattern EMAIL_PATTERN =
-      Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+  private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
   private static final Pattern NHS_DIGITS = Pattern.compile("^\\d{10}$");
 
   /**
-   * Validates raw form parameters and, on success, populates {@code person} with the parsed
-   * values.
+   * Validates raw form parameters and, on success, populates {@code person} with the parsed values.
    *
    * @param params raw HTTP request parameters (null values treated as empty string)
    * @param person output object that is populated when validation passes
@@ -82,7 +80,8 @@ public class PersonValidator {
       return;
     }
     if (!EMAIL_PATTERN.matcher(value).matches()) {
-      result.addError("email", "Enter an email address in the correct format, like name@example.com");
+      result.addError(
+          "email", "Enter an email address in the correct format, like name@example.com");
       return;
     }
     person.setEmail(value);

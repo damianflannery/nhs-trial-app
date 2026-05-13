@@ -21,8 +21,8 @@ import org.slf4j.LoggerFactory;
 /**
  * Handles the person details form (step 1 of 2).
  *
- * <p>On valid POST the person object is stored in the session so the medical step (step 2) can
- * save both records together in a single transaction when the user clicks Finish.
+ * <p>On valid POST the person object is stored in the session so the medical step (step 2) can save
+ * both records together in a single transaction when the user clicks Finish.
  */
 @WebServlet("/person")
 public class PersonServlet extends HttpServlet {
@@ -35,8 +35,7 @@ public class PersonServlet extends HttpServlet {
 
   @Override
   public void init() {
-    DataSource ds =
-        (DataSource) getServletContext().getAttribute(DatabaseConfig.CTX_DATA_SOURCE);
+    DataSource ds = (DataSource) getServletContext().getAttribute(DatabaseConfig.CTX_DATA_SOURCE);
     personDao = new PersonDao(ds);
   }
 
