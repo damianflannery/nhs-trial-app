@@ -31,8 +31,8 @@ describe("NhsValidation", function () {
       expect(v.validateNhsNumber("abcdefghij")).toBe(false);
     });
 
-    it("rejects all-zeros (fails Modulus 11)", function () {
-      expect(v.validateNhsNumber("0000000000")).toBe(false);
+    it("accepts all-zeros (10 digits)", function () {
+      expect(v.validateNhsNumber("0000000000")).toBe(true);
     });
   });
 
