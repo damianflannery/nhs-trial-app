@@ -34,7 +34,7 @@
 
                           <!-- ── Footer ── -->
                               <div class="page-footer">
-                                  <a class="nhsuk-button nhsuk-button--secondary" href="${pageContext.request.contextPath}/person">
+                                  <a class="nhsuk-button nhsuk-button--secondary" href="${pageContext.request.contextPath}/person" data-testid="enrol-link">
                                       Enrol New Patient
                                   </a>
                               </div>

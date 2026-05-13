@@ -48,7 +48,7 @@ test.describe("Person form", () => {
   });
 
   test("server-side validation rejects invalid NHS number", async ({ page }) => {
-    await fillPersonForm(page, { ...VALID_PERSON, nhsNumber: "0000000000" });
+    await fillPersonForm(page, { ...VALID_PERSON, nhsNumber: "123456789" }); // 9 digits — too short
     await page.getByTestId("next-btn").click();
     await expect(page.locator(".nhsuk-error-summary")).toBeVisible();
     await expect(page.locator("#nhsNumber")).toBeVisible(); // stayed on same page
