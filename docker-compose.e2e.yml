@@ -1,0 +1,43 @@
+version: "3.9"
+
+# Used exclusively for E2E (Playwright) tests.
+# The WAR must be built first:  mvn package -DskipTests
+# Then start:                    docker-compose -f docker-compose.e2e.yml up --wait
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nhstrial
+      POSTGRES_USER: nhsuser
+      POSTGRES_PASSWORD: nhspassword
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nhsuser -d nhstrial"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  tomcat:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.tomcat
+    volumes:
+      # Mount the pre-built WAR as ROOT.war so Tomcat serves it at /
+      - ./target/nhs-trial-app.war:/usr/local/tomcat/webapps/ROOT.war:ro
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: nhstrial
+      DB_USER: nhsuser
+      DB_PASSWORD: nhspassword
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/ || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s

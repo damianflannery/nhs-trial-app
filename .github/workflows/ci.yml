@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  # -------------------------------------------------------------------------
+  # 1. Google Java Format check
+  # -------------------------------------------------------------------------
+  format-check:
+    name: Google Java Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Check formatting
+        run: mvn --no-transfer-progress spotless:check
+
+  # -------------------------------------------------------------------------
+  # 2. Java unit tests
+  # -------------------------------------------------------------------------
+  java-unit-tests:
+    name: Java Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Run unit tests
+        # maven-surefire-plugin excludes *IT.java
+        run: mvn --no-transfer-progress test
+
+  # -------------------------------------------------------------------------
+  # 3. Java integration tests (TestContainers → needs Docker)
+  # -------------------------------------------------------------------------
+  java-integration-tests:
+    name: Java Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Run integration tests (includes Flyway migration validation)
+        # maven-failsafe-plugin picks up *IT.java
+        run: mvn --no-transfer-progress verify -DskipTests=false
+
+  # -------------------------------------------------------------------------
+  # 4. JavaScript unit tests (Karma)
+  # -------------------------------------------------------------------------
+  js-unit-tests:
+    name: JavaScript Unit Tests (Karma)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Karma tests
+        run: npx karma start src/test/js/karma.conf.js --single-run --browsers ChromeHeadlessCI
+
+  # -------------------------------------------------------------------------
+  # 5. E2E tests (Playwright against a real Tomcat + Postgres via Docker Compose)
+  # -------------------------------------------------------------------------
+  e2e-tests:
+    name: E2E Tests (Playwright)
+    runs-on: ubuntu-latest
+    needs: [java-unit-tests, java-integration-tests]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build WAR (skip tests – already passed in prior jobs)
+        run: mvn --no-transfer-progress package -DskipTests
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Start Tomcat + Postgres via Docker Compose
+        run: docker compose -f docker-compose.e2e.yml up -d --wait
+
+      - name: Run Playwright tests
+        run: npm run test:e2e
+        env:
+          BASE_URL: http://localhost:8080
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+      - name: Tear down Docker Compose
+        if: always()
+        run: docker compose -f docker-compose.e2e.yml down -v

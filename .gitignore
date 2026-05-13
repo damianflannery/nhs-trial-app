@@ -1,0 +1,16 @@
+# Secrets — never commit
+.env
+
+# Maven build output
+target/
+
+# Node
+node/
+node_modules/
+
+# IntelliJ
+.idea/
+*.iml
+
+# macOS
+.DS_Store

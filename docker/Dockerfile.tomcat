@@ -1,0 +1,11 @@
+# Runs the pre-built WAR inside Tomcat 10.1 (Jakarta EE 10 / Java 17).
+# The WAR is mounted at build time (see docker-compose.e2e.yml) so this
+# image does not need to be rebuilt when only application code changes.
+FROM tomcat:10.1-jre17-temurin
+
+# Remove the default ROOT app
+RUN rm -rf /usr/local/tomcat/webapps/ROOT
+
+# The WAR is volume-mounted by docker-compose as ROOT.war
+# so Tomcat deploys it to the context path /
+EXPOSE 8080

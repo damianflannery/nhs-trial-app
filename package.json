@@ -1,0 +1,20 @@
+{
+  "name": "nhs-trial-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build-assets": "node scripts/copy-assets.js",
+    "test:karma": "karma start src/test/js/karma.conf.js --single-run",
+    "test:e2e": "playwright test --config=e2e/playwright.config.js"
+  },
+  "dependencies": {
+    "nhsuk-frontend": "^9.6.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "jasmine-core": "^6.2.0",
+    "karma": "^6.4.3",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0"
+  }
+}
