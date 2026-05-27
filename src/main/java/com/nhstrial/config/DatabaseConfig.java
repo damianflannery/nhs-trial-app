@@ -3,8 +3,8 @@ package com.nhstrial.config;
 /**
  * Names of the environment variables used to configure the database connection.
  *
- * <p>The application performs a fail-fast check at startup (see AppContextListener) and will
- * refuse to start if any of these variables are absent.
+ * <p>The application performs a fail-fast check at startup (see AppContextListener) and will refuse
+ * to start if any of these variables are absent.
  */
 public final class DatabaseConfig {
 

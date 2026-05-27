@@ -94,7 +94,7 @@ class PersonDaoIT {
     p.setNhsNumber(nhsNumber);
     p.setFirstName("Test");
     p.setLastName("Person");
-    p.setEmail("test@example.com");
+    p.setEmail("test+" + nhsNumber + "@example.com");
     p.setDob(LocalDate.of(1980, 1, 1));
     p.setGender("Male");
     return p;

@@ -42,8 +42,7 @@ public class MedicalValidator {
     }
     if (bp < BP_MIN || bp > BP_MAX) {
       result.addError(
-          "bpSystolic",
-          "Systolic blood pressure must be between " + BP_MIN + " and " + BP_MAX);
+          "bpSystolic", "Systolic blood pressure must be between " + BP_MIN + " and " + BP_MAX);
       return;
     }
     medical.setBpSystolic(bp);
@@ -61,8 +60,7 @@ public class MedicalValidator {
     }
     if (bp < BP_MIN || bp > BP_MAX) {
       result.addError(
-          "bpDiastolic",
-          "Diastolic blood pressure must be between " + BP_MIN + " and " + BP_MAX);
+          "bpDiastolic", "Diastolic blood pressure must be between " + BP_MIN + " and " + BP_MAX);
       return;
     }
     medical.setBpDiastolic(bp);
